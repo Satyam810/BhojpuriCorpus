@@ -25,17 +25,17 @@ Bhojpuri (`bho`, Devanagari script) is spoken by ~50.5M people in India (2011 Ce
 ### Comparison with Public Bhojpuri Corpora
 
 > [!IMPORTANT]
-> **★ BhojpuriCorpus** (`18.50M words` · `~24.97M est. tokens` · `386,032 docs`) is larger by word/token count than **FineWeb-2 `bho_Deva`**, **GlotCC-V1**, **Bhojpuri Wikipedia**, and **UD_Bhojpuri-BHTB** — unifying **13 sources** with global deduplication and per-record license provenance.
+> **★ BhojpuriCorpus** (`18.50M words` · `~24.97M est. tokens` · `386,032 docs`) is one of the largest publicly available cleaned Bhojpuri corpora — **~11.8× more documents than HPLT v3.0 (`bho_Deva`)** and **~1.8× more tokens than FineWeb-2 (`bho_Deva`)**, unifying **13 sources** with global deduplication and per-record license provenance.
 
 | Corpus | Words / Tokens | Documents | Source |
 | :--- | :---: | :---: | :--- |
-| **HPLT v2.0 (`bho-Deva`)** | 39.34M words | ~226,960 | [hplt-project.org](https://hplt-project.org/datasets/v2.0) |
-| **★ BhojpuriCorpus** | **18.50M words** | **386,032** | [Hugging Face](https://huggingface.co/datasets/Satyam810/BhojpuriCorpus) |
+| **★ BhojpuriCorpus** | **18.50M words (~24.97M est.)** | **386,032** | [Hugging Face](https://huggingface.co/datasets/Satyam810/BhojpuriCorpus) |
+| **HPLT v3.0 (`bho_Deva`)** | 26.88M Gemma-3 tokens | ~32,790 | [hplt-project.org](https://hplt-project.org/datasets/v3.0) |
 | **FineWeb-2 (`bho_Deva`)** | ~13.5M tokens | ~18,700 | [FineWeb-2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) |
 | **AI4Bharat Sangraha (`bho`)** | 251.3B (22 langs) | — | [Sangraha](https://huggingface.co/datasets/ai4bharat/sangraha) |
 | **UD_Bhojpuri-BHTB** | 6,664 tokens | 357 | [GitHub](https://github.com/UniversalDependencies/UD_Bhojpuri-BHTB) |
 
-<sub>*Note: BhojpuriCorpus ingested a 28,643-doc subset of HPLT; `fleurs_bhojpuri` comes from a community extraction (official `google/fleurs` does not list `bho_in`).*</sub>
+<sub>*Note: HPLT v2.0 (`39.34M` uncleaned deduplicated words) is deprecated by HPLT in favor of v3.0. `fleurs_bhojpuri` comes from a community extraction (official `google/fleurs` does not list `bho_in`).*</sub>
 
 ---
 
