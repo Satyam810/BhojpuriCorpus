@@ -8,6 +8,7 @@
 [![Code License](https://img.shields.io/badge/Code-Apache%202.0-0969da?style=for-the-badge)](LICENSE)
 [![Data License](https://img.shields.io/badge/Data-Mixed%20Open-6e7781?style=for-the-badge)](#licensing)
 [![Language](https://img.shields.io/badge/bho-Devanagari-2ea44f?style=for-the-badge)](https://iso639-3.sil.org/code/bho)
+[![CI](https://github.com/Satyam810/BhojpuriCorpus/actions/workflows/ci.yml/badge.svg)](https://github.com/Satyam810/BhojpuriCorpus/actions/workflows/ci.yml)
 
 </div>
 
