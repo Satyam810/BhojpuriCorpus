@@ -18,9 +18,9 @@
 
 Bhojpuri (`bho`, Devanagari script) is spoken by roughly 50.5 million people in India (2011 Census; 52–55M+ globally), yet remains excluded from the Eighth Schedule of the Indian Constitution and severely underrepresented in language model pretraining. **BhojpuriCorpus** consolidates 13 public academic, encyclopedic, speech-transcript, parallel-target, and web-crawl sources into one cleaned, globally deduplicated monolingual corpus with per-record license provenance.
 
-| Words | Est. Tokens (1.35×) | Documents | Vocabulary Size | Raw → Retained | Formats (Hugging Face) |
+| Words | Measured Tokens (12K BPE) | Documents | Vocabulary Size | Raw → Retained | Formats (Hugging Face) |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **18,499,615** | **~24,974,480** | **386,032** | **344,449** | **509,733 → 386,032** | Parquet · JSONL · CSV |
+| **18,499,615** | **38,779,392** (~2.10 tok/word; 1.35× est.: ~24.97M) | **386,032** | **344,449** | **509,733 → 386,032** | Parquet · JSONL · CSV |
 
 ---
 
