@@ -1,14 +1,13 @@
 <div align="center">
 
-# BhojpuriCorpus
+<img src="assets/hero.svg" alt="BhojpuriCorpus — Monolingual Pretraining Corpus for Bhojpuri" width="100%" />
 
-**One of the largest publicly available, cleaned, and deduplicated monolingual pretraining corpora for Bhojpuri (`bho`) — 18.50M words (~24.97M est. tokens) across 386,032 documents from 13 public sources.**
+<br/><br/>
 
-[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Satyam810%2FBhojpuriCorpus-FFD21E?style=flat-square)](https://huggingface.co/datasets/Satyam810/BhojpuriCorpus)
-[![Code License](https://img.shields.io/badge/Code-Apache%202.0-blue?style=flat-square)](LICENSE)
-[![Data License](https://img.shields.io/badge/Data-Mixed%20(see%20table)-lightgrey?style=flat-square)](#licensing)
-[![Language](https://img.shields.io/badge/Language-bho%20%7C%20Deva-2ea44f?style=flat-square)](https://iso639-3.sil.org/code/bho)
-[![Words](https://img.shields.io/badge/Words-18.50M-brightgreen?style=flat-square)](#statistics--sources)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Satyam810%2FBhojpuriCorpus-FFD21E?style=for-the-badge)](https://huggingface.co/datasets/Satyam810/BhojpuriCorpus)
+[![Code License](https://img.shields.io/badge/Code-Apache%202.0-0969da?style=for-the-badge)](LICENSE)
+[![Data License](https://img.shields.io/badge/Data-Mixed%20Open-6e7781?style=for-the-badge)](#licensing)
+[![Language](https://img.shields.io/badge/bho-Devanagari-2ea44f?style=for-the-badge)](https://iso639-3.sil.org/code/bho)
 
 </div>
 
@@ -16,11 +15,14 @@
 
 ## Overview
 
-Bhojpuri (`bho`, Devanagari script) is spoken by ~50.5M people in India (2011 Census; 52–55M+ globally) yet remains underrepresented in LLM pretraining and excluded from India's Eighth Schedule. **BhojpuriCorpus** unifies **13** public academic, encyclopedic, speech-transcript, parallel-target, and web sources into one standardized corpus, with **per-record license provenance** and **global deduplication**.
+Bhojpuri (`bho`, Devanagari script) is spoken by ~50.5M people in India (2011 Census; 52–55M+ globally) yet remains underrepresented in LLM pretraining and excluded from India's Eighth Schedule. **BhojpuriCorpus** unifies **13** public academic, encyclopedic, speech-transcript, parallel-target, and web sources into a single cleaned, deduplicated pretraining dataset with **per-record license provenance**.
 
-* **Scale:** **18,499,615** words · **~24,974,480** est. tokens (1.35×) · **386,032** docs · **344,449** vocab size (mean: `47.92`, median: `13.0`, min: `1`, max: `70,894` words).
-* **Filtering:** Parsed **509,733** raw docs; removed **123,701** (`63,799` duplicates, `58,815` language-filtered, `1,087` cleaned).
-* **Host:** Parquet (`~93.4 MB`), JSONL (`~294 MB`), and CSV (`~272 MB`) on [Hugging Face](https://huggingface.co/datasets/Satyam810/BhojpuriCorpus).
+| Words | Est. Tokens (1.35×) | Clean Documents | Vocabulary Size | Raw → Retained |
+| :---: | :---: | :---: | :---: | :---: |
+| **18,499,615** | **~24,974,480** | **386,032** | **344,449** | **509,733 → 386,032** |
+
+> [!TIP]
+> **Available Formats on [Hugging Face](https://huggingface.co/datasets/Satyam810/BhojpuriCorpus):** Parquet (`~93.4 MB`), JSONL (`~294 MB`), and CSV (`~272 MB`). Median document length: `13.0` words (mean: `47.92`).
 
 ### Comparison with Public Bhojpuri Corpora
 
