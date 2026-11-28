@@ -87,10 +87,11 @@ Full JSON manifest: [`statistics/dataset_statistics.json`](statistics/dataset_st
 
 ---
 
-## Quickstart & Schema
+## Quickstart
 
 ```bash
-git clone https://github.com/Satyam810/BhojpuriCorpus.git && cd BhojpuriCorpus
+git clone https://github.com/Satyam810/BhojpuriCorpus.git
+cd BhojpuriCorpus
 pip install -r requirements.txt
 ```
 
@@ -107,31 +108,69 @@ NC_LICENSES = {"CC BY-NC-SA 4.0"}
 commercial_ds = ds.filter(lambda r: r["license"] not in NC_LICENSES)  # 300,894 docs (77.95%)
 ```
 
-* **Schema:** `id` (`string`), `text` (`string`), `source` (`string`), `license` (`string`), `url` (`string`).
-* **Scripts:**
-  * [`examples/load_corpus.py`](examples/load_corpus.py) — inspect streamed samples & sources
-  * [`examples/train_tokenizer.py`](examples/train_tokenizer.py) — train a 32K BPE tokenizer
-  * [`examples/generate_audit_sample.py`](examples/generate_audit_sample.py) — export a 300-doc stratified audit CSV
-  * [`examples/benchmark_fertility.py`](examples/benchmark_fertility.py) — compare tokens/word vs. Llama-3 / Gemma
-* **Validation Status:** Automated corpus counts are verified; manual audit and tokenizer-fertility benchmarks have not yet been run (use the scripts above to run them).
+| Script | Purpose |
+| :--- | :--- |
+| [`examples/load_corpus.py`](examples/load_corpus.py) | Inspect streamed samples and source breakdown |
+| [`examples/train_tokenizer.py`](examples/train_tokenizer.py) | Train a 32K BPE tokenizer on `BhojpuriCorpus` |
+| [`examples/generate_audit_sample.py`](examples/generate_audit_sample.py) | Export a 300-doc stratified CSV for manual audit |
+| [`examples/benchmark_fertility.py`](examples/benchmark_fertility.py) | Benchmark tokens/word vs. Llama-3 / Gemma |
 
 ---
 
-## Licensing, Limitations & Roadmap
+## Schema
 
-* **Code & Docs:** Apache 2.0 ([`LICENSE`](LICENSE)). **Data:** Mixed open-source per-record:
-  * **CC0 1.0** (`17,778` docs, 4.61%) & **CC-BY-4.0** (`275,430` docs, 71.35%): Permitted by the dataset's stated license; rights in underlying text may vary.
-  * **CC BY-SA 4.0** (`7,686` docs, 1.99%): ShareAlike; permitted by the dataset's stated license (with attribution & ShareAlike); rights in underlying text may vary.
-  * **CC BY-NC-SA 4.0** (`85,138` docs, 22.05% — `jnu_bhltr`, `iit_bhu`): Non-Commercial + ShareAlike. *(Not legal advice.)*
-* **Limitations:** Domain skew toward `fish_food` (55.91%) and `jnu_bhltr` (20.69%); orthographic variation; exact-only dedup; potential residual Hindi/Awadhi; no automated PII redaction or toxicity filtering.
-* **Roadmap (v2.0):** MinHash/LSH near-dedup, Kaithi script support, quality/perplexity scores, PII scrubbing, and public `src/` curation scripts.
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `id` | `string` | Unique document ID (`bho_corpus_[index]`) |
+| `text` | `string` | Preprocessed Bhojpuri text (Devanagari) |
+| `source` | `string` | Original source partition name |
+| `license` | `string` | License governing that specific record |
+| `url` | `string` | Homepage URL of the original source |
 
 ---
 
-## Acknowledgements, Citation & Changelog
+## Licensing
 
-* **Acknowledgements:** Tyler A. Chang et al. ([Goldfish](https://arxiv.org/abs/2408.10441)), Laurie Burchell, Ona de Gibert et al. ([HPLT 2.0](https://aclanthology.org/2025.acl-long.479/)), Amir Hossein Kargaran et al. ([GlotCC-V1](https://arxiv.org/abs/2410.23825)), Atul Kr. Ojha & Daniel Zeman ([JNU-BHLTR](https://github.com/shashwatup9k/BHLTR), [UD_Bhojpuri-BHTB](https://github.com/UniversalDependencies/UD_Bhojpuri-BHTB)), NLPRL IIT-BHU ([Project Varanasi](https://github.com/singhakr/Bhojpuri-Magahi-and-Maithili-Linguistic-Resources)), Bhojpuri Wikipedia contributors, and maintainers of `eng_bho`, `bhojpuri_lr_v3`, `kumar_bhojpuri`, `fleurs_bhojpuri`, `google_smol`, and `rural_women`.
-* **Changelog:** `v1.0.0` (`2026-07-18`) — Initial Hugging Face release (386,032 docs, 18.50M words) + GitHub showcase.
+Code and documentation are licensed under **Apache 2.0** ([`LICENSE`](LICENSE)). Dataset records retain their original source licenses:
+
+| Stated License | Docs | Share | Commercial Use |
+| :--- | :---: | :---: | :--- |
+| **CC0 1.0** (`hplt`) | 17,778 | 4.61% | Permitted by stated license; underlying text rights may vary |
+| **CC-BY-4.0** (8 sources) | 275,430 | 71.35% | Permitted by stated license (with attribution); underlying text rights may vary |
+| **CC BY-SA 4.0** (`wikipedia`, `ud_bhtb`) | 7,686 | 1.99% | ShareAlike; permitted by stated license (attribution & ShareAlike) |
+| **CC BY-NC-SA 4.0** (`jnu_bhltr`, `iit_bhu`) | 85,138 | 22.05% | **No** (Non-Commercial + ShareAlike) |
+
+<sub>*This summary is for convenience only and does not constitute legal advice.*</sub>
+
+---
+
+## Limitations & Roadmap
+
+**Known Limitations**
+* **Domain Skew:** `fish_food` (55.91%) and `jnu_bhltr` (20.69%) account for 76.60% of documents.
+* **Orthography & Noise:** Spelling varies across sources; minor Hindi/Awadhi leakage and near-duplicates may remain (exact-only dedup; no automated PII or toxicity filtering).
+* **Validation:** Automated corpus counts are verified; manual audit and fertility benchmarks are ready to run via `examples/`.
+
+**Roadmap (v2.0)**
+* [ ] MinHash/LSH near-duplicate deduplication
+* [ ] Historical Kaithi (`Kthi`) script support
+* [ ] Per-document quality scoring & PII scrubbing
+
+---
+
+## Acknowledgements & Citation
+
+<details>
+<summary>🙏 Source Credits & Maintainers (click to expand)</summary>
+
+* **Goldfish (`fish-food`):** Tyler A. Chang et al. ([arXiv:2408.10441](https://arxiv.org/abs/2408.10441))
+* **HPLT 2.0:** Laurie Burchell, Ona de Gibert et al. ([ACL 2025](https://aclanthology.org/2025.acl-long.479/))
+* **GlotCC-V1:** Amir Hossein Kargaran, François Yvon, Hinrich Schütze ([arXiv:2410.23825](https://arxiv.org/abs/2410.23825))
+* **JNU-BHLTR & UD_Bhojpuri-BHTB:** Atul Kr. Ojha, Daniel Zeman et al. ([BHLTR](https://github.com/shashwatup9k/BHLTR), [UD_Bhojpuri-BHTB](https://github.com/UniversalDependencies/UD_Bhojpuri-BHTB))
+* **IIT-BHU Linguistic Resources:** NLPRL, IIT (BHU) Varanasi ([Project Varanasi](https://github.com/singhakr/Bhojpuri-Magahi-and-Maithili-Linguistic-Resources))
+* **Additional Sources:** Wikimedia Foundation (Bhojpuri Wikipedia) and maintainers of `eng_bho`, `bhojpuri_lr_v3`, `kumar_bhojpuri`, `fleurs_bhojpuri`, `google_smol`, and `rural_women`.
+
+</details>
 
 ```bibtex
 @misc{kumar2026bhojpuricorpus,
@@ -143,3 +182,5 @@ commercial_ds = ds.filter(lambda r: r["license"] not in NC_LICENSES)  # 300,894 
   note         = {GitHub: \url{https://github.com/Satyam810/BhojpuriCorpus}}
 }
 ```
+
+<sub>**Release:** `v1.0.0` (2026-07-18) — Initial Hugging Face dataset release & GitHub repository.</sub>
