@@ -16,29 +16,27 @@
 
 ## Overview
 
-Bhojpuri (`bho`, Devanagari script) is spoken by ~50.5M people in India (2011 Census; 52–55M+ globally) yet remains underrepresented in LLM pretraining and excluded from India's Eighth Schedule. **BhojpuriCorpus** unifies **13** public academic, encyclopedic, speech-transcript, parallel-target, and web sources into a single cleaned, deduplicated pretraining dataset with **per-record license provenance**.
+Bhojpuri (`bho`, Devanagari script) is spoken by roughly 50.5 million people in India (2011 Census; 52–55M+ globally), yet remains excluded from the Eighth Schedule of the Indian Constitution and severely underrepresented in language model pretraining. **BhojpuriCorpus** consolidates 13 public academic, encyclopedic, speech-transcript, parallel-target, and web-crawl sources into one cleaned, globally deduplicated monolingual corpus with per-record license provenance.
 
-| Words | Est. Tokens (1.35×) | Clean Documents | Vocabulary Size | Raw → Retained |
-| :---: | :---: | :---: | :---: | :---: |
-| **18,499,615** | **~24,974,480** | **386,032** | **344,449** | **509,733 → 386,032** |
+| Words | Est. Tokens (1.35×) | Documents | Vocabulary Size | Raw → Retained | Formats (Hugging Face) |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **18,499,615** | **~24,974,480** | **386,032** | **344,449** | **509,733 → 386,032** | Parquet · JSONL · CSV |
 
-> [!TIP]
-> **Available Formats on [Hugging Face](https://huggingface.co/datasets/Satyam810/BhojpuriCorpus):** Parquet (`~93.4 MB`), JSONL (`~294 MB`), and CSV (`~272 MB`). Median document length: `13.0` words (mean: `47.92`).
+---
 
-### Comparison with Public Bhojpuri Corpora
+## Comparison with Public Bhojpuri Corpora
 
-> [!IMPORTANT]
-> **★ BhojpuriCorpus** (`18.50M words` · `~24.97M est. tokens` · `386,032 docs`) is one of the largest publicly available cleaned Bhojpuri corpora — **~11.8× more documents than HPLT v3.0 (`bho_Deva`)** and **~1.8× more tokens than FineWeb-2 (`bho_Deva`)**, unifying **13 sources** with global deduplication and per-record license provenance.
+Ranked against active public Bhojpuri releases, BhojpuriCorpus provides ~11.8× more documents than HPLT v3.0 (`bho_Deva`) and ~1.8× more estimated tokens than FineWeb-2 (`bho_Deva`), while unifying 13 heterogeneous sources under explicit per-record licensing.
 
 | Corpus | Words / Tokens | Documents | Source |
 | :--- | :---: | :---: | :--- |
-| **★ BhojpuriCorpus** | **18.50M words (~24.97M est.)** | **386,032** | [Hugging Face](https://huggingface.co/datasets/Satyam810/BhojpuriCorpus) |
-| **HPLT v3.0 (`bho_Deva`)** | 26.88M Gemma-3 tokens | ~32,790 | [hplt-project.org](https://hplt-project.org/datasets/v3.0) |
-| **FineWeb-2 (`bho_Deva`)** | ~13.5M tokens | ~18,700 | [FineWeb-2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) |
-| **AI4Bharat Sangraha (`bho`)** | 251.3B (22 langs) | — | [Sangraha](https://huggingface.co/datasets/ai4bharat/sangraha) |
-| **UD_Bhojpuri-BHTB** | 6,664 tokens | 357 | [GitHub](https://github.com/UniversalDependencies/UD_Bhojpuri-BHTB) |
+| **BhojpuriCorpus** | **18.50M words (~24.97M est.)** | **386,032** | [Hugging Face](https://huggingface.co/datasets/Satyam810/BhojpuriCorpus) |
+| HPLT v3.0 (`bho_Deva`) | 26.88M Gemma-3 tokens | ~32,790 | [hplt-project.org](https://hplt-project.org/datasets/v3.0) |
+| FineWeb-2 (`bho_Deva`) | ~13.5M tokens | ~18,700 | [HuggingFaceFW/fineweb-2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) |
+| AI4Bharat Sangraha (`bho`) | 251.3B (22 langs) | — | [ai4bharat/sangraha](https://huggingface.co/datasets/ai4bharat/sangraha) |
+| UD_Bhojpuri-BHTB | 6,664 tokens | 357 | [UniversalDependencies](https://github.com/UniversalDependencies/UD_Bhojpuri-BHTB) |
 
-<sub>*Note: HPLT v2.0 (`39.34M` uncleaned deduplicated words) is deprecated by HPLT in favor of v3.0. `fleurs_bhojpuri` comes from a community extraction (official `google/fleurs` does not list `bho_in`).*</sub>
+Note: HPLT v2.0 (39.34M uncleaned deduplicated words) is deprecated by HPLT in favor of v3.0. Because `google/fleurs` does not include `bho_in`, the `fleurs_bhojpuri` partition is drawn from a community extraction.
 
 ---
 
@@ -46,24 +44,20 @@ Bhojpuri (`bho`, Devanagari script) is spoken by ~50.5M people in India (2011 Ce
 
 ```mermaid
 flowchart LR
-    A["13 Sources\n(509,733 raw)"] --> B["Extract\n(Parallel & Chat)"]
+    A["13 Sources\n(509,733 raw)"] --> B["Extraction\n(Parallel & Chat)"]
     B --> C["NFC & Clean\n(-1,087)"]
     C --> D["Language ID\n(-58,815)"]
     D --> E["Global Dedup\n(-63,799)"]
     E --> F["386,032 Docs\n(~24.97M tokens)"]
 ```
 
-1. **Extraction:** Excluded instruction templates/chat wrappers; stripped English text and alignment metadata from parallel sets (`eng_bho`, `google_smol`).
-2. **Normalization (`-1,087`):** Normalized Devanagari to NFC Unicode and stripped HTML, Wikipedia edit markers, and stray fragments.
-3. **Language ID (`-58,815`):** Filtered out Hindi and Awadhi text across partitions to prevent higher-resource drift.
-4. **Global Dedup (`-63,799`):** Deduplicated normalized text strings globally across all 13 partitions.
-
----
-
-## Statistics & Sources
+1. **Extraction:** Excluded instruction-tuning templates and conversational chat wrappers; stripped English text and alignment metadata from parallel corpora (`eng_bho`, `google_smol`).
+2. **Normalization (-1,087):** Normalized Devanagari text to NFC Unicode to avoid subword fragmentation from combining characters, and removed HTML tags, Wikipedia edit markers, and stray punctuation fragments.
+3. **Language Identification (-58,815):** Filtered out Hindi and Awadhi text across partitions to reduce cross-lingual contamination.
+4. **Global Deduplication (-63,799):** Deduplicated normalized strings globally across all 13 partitions.
 
 <details>
-<summary>📊 Source Distribution & Filtering Breakdown (386,032 retained from 509,733 raw — click to expand)</summary>
+<summary>Source Distribution & Filtering Breakdown (386,032 retained from 509,733 raw)</summary>
 
 | Source | Raw | Clean | Lang | Dup | Retained | Share | License |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -81,13 +75,13 @@ flowchart LR
 | `rural_women` | 400 | 0 | 189 | 0 | **211** | 0.05% | CC-BY-4.0 |
 | `ud_bhtb` | 357 | 0 | 5 | 269 | **83** | 0.02% | CC BY-SA 4.0 |
 
-Full JSON manifest: [`statistics/dataset_statistics.json`](statistics/dataset_statistics.json).
+Full JSON manifest: [`statistics/dataset_statistics.json`](statistics/dataset_statistics.json). Median document length is 13.0 words (mean: 47.92, min: 1, max: 70,894).
 
 </details>
 
 ---
 
-## Quickstart
+## Usage
 
 ```bash
 git clone https://github.com/Satyam810/BhojpuriCorpus.git
@@ -98,11 +92,11 @@ pip install -r requirements.txt
 ```python
 from datasets import load_dataset
 
-# Stream from Hugging Face
+# Stream from Hugging Face without downloading the full dataset
 ds_stream = load_dataset("Satyam810/BhojpuriCorpus", split="train", streaming=True)
 print(next(iter(ds_stream)))
 
-# Commercial-safe subset (excludes CC BY-NC-SA 4.0: jnu_bhltr & iit_bhu)
+# Filter out non-commercial sources (CC BY-NC-SA 4.0: jnu_bhltr & iit_bhu)
 ds = load_dataset("Satyam810/BhojpuriCorpus", split="train")
 NC_LICENSES = {"CC BY-NC-SA 4.0"}
 commercial_ds = ds.filter(lambda r: r["license"] not in NC_LICENSES)  # 300,894 docs (77.95%)
@@ -110,10 +104,10 @@ commercial_ds = ds.filter(lambda r: r["license"] not in NC_LICENSES)  # 300,894 
 
 | Script | Purpose |
 | :--- | :--- |
-| [`examples/load_corpus.py`](examples/load_corpus.py) | Inspect streamed samples and source breakdown |
-| [`examples/train_tokenizer.py`](examples/train_tokenizer.py) | Train a 32K BPE tokenizer on `BhojpuriCorpus` |
-| [`examples/generate_audit_sample.py`](examples/generate_audit_sample.py) | Export a 300-doc stratified CSV for manual audit |
-| [`examples/benchmark_fertility.py`](examples/benchmark_fertility.py) | Benchmark tokens/word vs. Llama-3 / Gemma |
+| [`examples/load_corpus.py`](examples/load_corpus.py) | Inspect streamed samples and source distribution |
+| [`examples/train_tokenizer.py`](examples/train_tokenizer.py) | Train a 32K BPE tokenizer on BhojpuriCorpus |
+| [`examples/generate_audit_sample.py`](examples/generate_audit_sample.py) | Export a 300-document stratified CSV for manual audit |
+| [`examples/benchmark_fertility.py`](examples/benchmark_fertility.py) | Benchmark tokens/word against Llama-3 and Gemma tokenizers |
 
 ---
 
@@ -121,9 +115,9 @@ commercial_ds = ds.filter(lambda r: r["license"] not in NC_LICENSES)  # 300,894 
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
-| `id` | `string` | Unique document ID (`bho_corpus_[index]`) |
-| `text` | `string` | Preprocessed Bhojpuri text (Devanagari) |
-| `source` | `string` | Original source partition name |
+| `id` | `string` | Unique document identifier (`bho_corpus_[index]`) |
+| `text` | `string` | Preprocessed Bhojpuri text in Devanagari script |
+| `source` | `string` | Source partition identifier |
 | `license` | `string` | License governing that specific record |
 | `url` | `string` | Homepage URL of the original source |
 
@@ -131,40 +125,35 @@ commercial_ds = ds.filter(lambda r: r["license"] not in NC_LICENSES)  # 300,894 
 
 ## Licensing
 
-Code and documentation are licensed under **Apache 2.0** ([`LICENSE`](LICENSE)). Dataset records retain their original source licenses:
+Repository code and documentation are licensed under Apache 2.0 ([`LICENSE`](LICENSE)). Dataset records retain their original source licenses:
 
 | Stated License | Docs | Share | Commercial Use |
 | :--- | :---: | :---: | :--- |
 | **CC0 1.0** (`hplt`) | 17,778 | 4.61% | Permitted\* |
 | **CC-BY-4.0** (8 sources) | 275,430 | 71.35% | Permitted\* (with attribution) |
 | **CC BY-SA 4.0** (`wikipedia`, `ud_bhtb`) | 7,686 | 1.99% | ShareAlike\* (attribution + ShareAlike) |
-| **CC BY-NC-SA 4.0** (`jnu_bhltr`, `iit_bhu`) | 85,138 | 22.05% | **No** (Non-Commercial + ShareAlike) |
+| **CC BY-NC-SA 4.0** (`jnu_bhltr`, `iit_bhu`) | 85,138 | 22.05% | No (Non-Commercial + ShareAlike) |
 
-<sub>\*Permitted by the dataset's stated license; rights in underlying text may vary. Not legal advice.</sub>
+*\*Permitted by the dataset's stated license; rights in underlying text may vary. This summary is not legal advice.*
 
 ---
 
-## Limitations & Roadmap
+## Limitations & Future Work
 
-**Known Limitations**
-* **Domain Skew:** `fish_food` (55.91%) and `jnu_bhltr` (20.69%) account for 76.60% of documents.
-* **Orthography & Noise:** Spelling varies across sources; minor Hindi/Awadhi leakage and near-duplicates may remain (exact-only dedup; no automated PII or toxicity filtering).
-* **Validation:** Automated corpus counts are verified; manual audit and fertility benchmarks are ready to run via `examples/`.
-
-**Roadmap (v2.0)**
-* [ ] MinHash/LSH near-duplicate deduplication
-* [ ] Historical Kaithi (`Kthi`) script support
-* [ ] Per-document quality scoring & PII scrubbing
+* **Domain Skew:** `fish_food` (55.91%) and `jnu_bhltr` (20.69%) account for 76.60% of documents, which biases the corpus toward web and academic prose.
+* **Orthography & Residual Noise:** Bhojpuri lacks a universally standardized orthography, so spelling varies across sources. Deduplication is exact-string only, and minor Hindi/Awadhi leakage or unredacted PII/toxicity may remain.
+* **Validation:** Automated corpus statistics are verified in [`statistics/dataset_statistics.json`](statistics/dataset_statistics.json); manual linguistic audit and tokenizer-fertility benchmarks are provided as reproducible scripts in `examples/` and have not yet been run.
+* **Planned for v2.0:** MinHash/LSH near-duplicate deduplication, historical Kaithi (`Kthi`) script support, per-document quality scoring, and PII scrubbing.
 
 ---
 
 ## Acknowledgements & Citation
 
 <details>
-<summary>🙏 Source Credits & Maintainers (click to expand)</summary>
+<summary>Source Credits & Maintainers</summary>
 
 * **Goldfish (`fish-food`):** Tyler A. Chang et al. ([arXiv:2408.10441](https://arxiv.org/abs/2408.10441))
-* **HPLT 2.0:** Laurie Burchell, Ona de Gibert et al. ([ACL 2025](https://aclanthology.org/2025.acl-long.479/))
+* **HPLT 2.0/3.0:** Laurie Burchell, Ona de Gibert et al. ([ACL 2025](https://aclanthology.org/2025.acl-long.479/))
 * **GlotCC-V1:** Amir Hossein Kargaran, François Yvon, Hinrich Schütze ([arXiv:2410.23825](https://arxiv.org/abs/2410.23825))
 * **JNU-BHLTR & UD_Bhojpuri-BHTB:** Atul Kr. Ojha, Daniel Zeman et al. ([BHLTR](https://github.com/shashwatup9k/BHLTR), [UD_Bhojpuri-BHTB](https://github.com/UniversalDependencies/UD_Bhojpuri-BHTB))
 * **IIT-BHU Linguistic Resources:** NLPRL, IIT (BHU) Varanasi ([Project Varanasi](https://github.com/singhakr/Bhojpuri-Magahi-and-Maithili-Linguistic-Resources))
@@ -183,4 +172,4 @@ Code and documentation are licensed under **Apache 2.0** ([`LICENSE`](LICENSE)).
 }
 ```
 
-<sub>**Release:** `v1.0.0` (2026-07-18) — Initial Hugging Face dataset release & GitHub repository.</sub>
+Release `v1.0.0` (2026-07-18) — Initial Hugging Face dataset release & GitHub repository.
