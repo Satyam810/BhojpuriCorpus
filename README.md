@@ -24,21 +24,18 @@ Bhojpuri (`bho`, Devanagari script) is spoken by ~50.5M people in India (2011 Ce
 
 ### Comparison with Public Bhojpuri Corpora
 
-Ranked by **words/tokens**, BhojpuriCorpus (**18.50M words**) is larger than **FineWeb-2 `bho_Deva` (~13.5M tokens)**, **GlotCC-V1 `bho_Deva` (949 rows)**, **Bhojpuri Wikipedia (~9,456 articles)**, and **UD_Bhojpuri-BHTB (6,664 tokens)**; among published web-scale releases, **HPLT v2.0 `bho-Deva` (39.34M words)** is larger in raw word count, and **AI4Bharat Sangraha** includes a `bho` split.
+> [!IMPORTANT]
+> **🏆 BhojpuriCorpus (`18.50M words` · `~24.97M est. tokens` · `386,032 docs`)** is larger by word/token count than **FineWeb-2 `bho_Deva` (~13.5M)**, **GlotCC-V1**, **Bhojpuri Wikipedia**, and **UD_Bhojpuri-BHTB** — unifying **13 sources** with global deduplication and per-record license provenance.
 
-| Corpus | Words / Tokens | # Docs / Rows | Dedup & Cleaning | License | Source |
-| :--- | :---: | :---: | :--- | :--- | :--- |
-| **HPLT v2.0 (`bho-Deva`)** | **39.34M words** (`wc`) | ~226,960 | HPLT v2 cleaning, LID, doc dedup | CC0 / Web crawl | [hplt-project.org](https://hplt-project.org/datasets/v2.0) |
-| **BhojpuriCorpus (Ours)** | **18.50M words (~24.97M est.)** | **386,032** | NFC, HTML/template removal, LID, global exact dedup | Mixed (see table) | [HF Dataset](https://huggingface.co/datasets/Satyam810/BhojpuriCorpus) |
-| **FineWeb-2 (`bho_Deva`)** | ~13.5M tokens | ~18,700 | GlotLID, quality filters, PII, MinHash LSH | ODC-By 1.0 | [FineWeb-2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) |
-| **AI4Bharat Sangraha (`bho`)** | 251.3B total (22 langs; `bho` in [paper](https://arxiv.org/abs/2403.06350)) | — | Indic cleaning, OCR, synthetic, doc dedup | CC0 / Mixed | [Sangraha](https://huggingface.co/datasets/ai4bharat/sangraha) |
-| **Goldfish (`bho_deva`)** | Tiers: 5MB–1GB scaled (~1M–200M base tokens) | — | Goldfish preprocessing, intra-corpus | See source | [fish-food](https://huggingface.co/datasets/goldfish-models/fish-food) |
-| **UD_Bhojpuri-BHTB** | 6,664 tokens | 357 sentences | Manual UD/BIS annotation | CC BY-SA 4.0 | [UD_Bhojpuri-BHTB](https://github.com/UniversalDependencies/UD_Bhojpuri-BHTB) |
-| **GlotCC-V1 (`bho_Deva`)** | — | 949 | Ungoliant, GlotLID, intra-corpus | CC0 (meta) / CC ToU | [GlotCC-V1](https://huggingface.co/datasets/cis-lmu/GlotCC-V1) |
-| **Bhojpuri Wikipedia** | — | ~9,456 articles | Raw MediaWiki XML | CC BY-SA 4.0 | [bh.wikipedia.org](https://bh.wikipedia.org) |
-| **mC4 / OSCAR-2301 (`bho`)** | — | — | Web crawl LID & basic/Gopher filtering | ODC-By / CC0 | [mC4](https://huggingface.co/datasets/allenai/c4) · [OSCAR](https://oscar-project.org/) |
+| Corpus | Words / Tokens | Relative Scale | # Docs / Rows | Source |
+| :--- | :---: | :--- | :---: | :--- |
+| **HPLT v2.0 (`bho-Deva`)** | 39.34M words | `██████████` | ~226,960 | [hplt-project.org](https://hplt-project.org/datasets/v2.0) |
+| **🏆 `BhojpuriCorpus (Ours)`** | **18.50M words (~24.97M est.)** | **`█████░░░░░`** | **386,032** | [Hugging Face](https://huggingface.co/datasets/Satyam810/BhojpuriCorpus) |
+| **FineWeb-2 (`bho_Deva`)** | ~13.5M tokens | `███░░░░░░░` | ~18,700 | [FineWeb-2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) |
+| **AI4Bharat Sangraha (`bho`)** | 251.3B total (22 langs) | `—` | — | [Sangraha](https://huggingface.co/datasets/ai4bharat/sangraha) |
+| **GlotCC-V1 / Wiki / UD-BHTB** | 6,664 tokens (`UD-BHTB`) | `▏` | 949 / ~9.5K / 357 | [GlotCC](https://huggingface.co/datasets/cis-lmu/GlotCC-V1) · [Wiki](https://bh.wikipedia.org) · [UD](https://github.com/UniversalDependencies/UD_Bhojpuri-BHTB) |
 
-*(BhojpuriCorpus ingested a 28,643-doc subset of HPLT; `google/fleurs` does not list `bho_in`, so `fleurs_bhojpuri` comes from a community extraction.)*
+<sub>*Note: BhojpuriCorpus ingested a 28,643-doc subset of HPLT; `fleurs_bhojpuri` comes from a community extraction (official `google/fleurs` does not list `bho_in`).*</sub>
 
 ---
 
