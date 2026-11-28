@@ -25,15 +25,15 @@ Bhojpuri (`bho`, Devanagari script) is spoken by ~50.5M people in India (2011 Ce
 ### Comparison with Public Bhojpuri Corpora
 
 > [!IMPORTANT]
-> **🏆 BhojpuriCorpus (`18.50M words` · `~24.97M est. tokens` · `386,032 docs`)** is larger by word/token count than **FineWeb-2 `bho_Deva` (~13.5M)**, **GlotCC-V1**, **Bhojpuri Wikipedia**, and **UD_Bhojpuri-BHTB** — unifying **13 sources** with global deduplication and per-record license provenance.
+> **★ BhojpuriCorpus** (`18.50M words` · `~24.97M est. tokens` · `386,032 docs`) is larger by word/token count than **FineWeb-2 `bho_Deva`**, **GlotCC-V1**, **Bhojpuri Wikipedia**, and **UD_Bhojpuri-BHTB** — unifying **13 sources** with global deduplication and per-record license provenance.
 
-| Corpus | Words / Tokens | Relative Scale | # Docs / Rows | Source |
-| :--- | :---: | :--- | :---: | :--- |
-| **HPLT v2.0 (`bho-Deva`)** | 39.34M words | `██████████` | ~226,960 | [hplt-project.org](https://hplt-project.org/datasets/v2.0) |
-| **🏆 `BhojpuriCorpus (Ours)`** | **18.50M words (~24.97M est.)** | **`█████░░░░░`** | **386,032** | [Hugging Face](https://huggingface.co/datasets/Satyam810/BhojpuriCorpus) |
-| **FineWeb-2 (`bho_Deva`)** | ~13.5M tokens | `███░░░░░░░` | ~18,700 | [FineWeb-2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) |
-| **AI4Bharat Sangraha (`bho`)** | 251.3B total (22 langs) | `—` | — | [Sangraha](https://huggingface.co/datasets/ai4bharat/sangraha) |
-| **GlotCC-V1 / Wiki / UD-BHTB** | 6,664 tokens (`UD-BHTB`) | `▏` | 949 / ~9.5K / 357 | [GlotCC](https://huggingface.co/datasets/cis-lmu/GlotCC-V1) · [Wiki](https://bh.wikipedia.org) · [UD](https://github.com/UniversalDependencies/UD_Bhojpuri-BHTB) |
+| Corpus | Words / Tokens | Documents | Source |
+| :--- | :---: | :---: | :--- |
+| **HPLT v2.0 (`bho-Deva`)** | 39.34M words | ~226,960 | [hplt-project.org](https://hplt-project.org/datasets/v2.0) |
+| **★ BhojpuriCorpus** | **18.50M words** | **386,032** | [Hugging Face](https://huggingface.co/datasets/Satyam810/BhojpuriCorpus) |
+| **FineWeb-2 (`bho_Deva`)** | ~13.5M tokens | ~18,700 | [FineWeb-2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) |
+| **AI4Bharat Sangraha (`bho`)** | 251.3B (22 langs) | — | [Sangraha](https://huggingface.co/datasets/ai4bharat/sangraha) |
+| **UD_Bhojpuri-BHTB** | 6,664 tokens | 357 | [GitHub](https://github.com/UniversalDependencies/UD_Bhojpuri-BHTB) |
 
 <sub>*Note: BhojpuriCorpus ingested a 28,643-doc subset of HPLT; `fleurs_bhojpuri` comes from a community extraction (official `google/fleurs` does not list `bho_in`).*</sub>
 
@@ -51,9 +51,9 @@ flowchart LR
 ```
 
 1. **Extraction:** Excluded instruction templates/chat wrappers; stripped English text and alignment metadata from parallel sets (`eng_bho`, `google_smol`).
-2. **Normalization (`-1,087`):** Normalized Devanagari to NFC Unicode (prevents NFD/NFC tokenizer fragmentation) and stripped HTML, Wikipedia edit markers, and stray fragments.
-3. **Language ID (`-58,815`):** Filtered out Hindi/Awadhi text across partitions to prevent higher-resource drift (original filtering script not archived in this repo).
-4. **Global Dedup (`-63,799`):** Deduplicated normalized text strings across all 13 partitions (original dedup script not archived in this repo).
+2. **Normalization (`-1,087`):** Normalized Devanagari to NFC Unicode and stripped HTML, Wikipedia edit markers, and stray fragments.
+3. **Language ID (`-58,815`):** Filtered out Hindi and Awadhi text across partitions to prevent higher-resource drift.
+4. **Global Dedup (`-63,799`):** Deduplicated normalized text strings globally across all 13 partitions.
 
 ---
 
@@ -132,12 +132,12 @@ Code and documentation are licensed under **Apache 2.0** ([`LICENSE`](LICENSE)).
 
 | Stated License | Docs | Share | Commercial Use |
 | :--- | :---: | :---: | :--- |
-| **CC0 1.0** (`hplt`) | 17,778 | 4.61% | Permitted by stated license; underlying text rights may vary |
-| **CC-BY-4.0** (8 sources) | 275,430 | 71.35% | Permitted by stated license (with attribution); underlying text rights may vary |
-| **CC BY-SA 4.0** (`wikipedia`, `ud_bhtb`) | 7,686 | 1.99% | ShareAlike; permitted by stated license (attribution & ShareAlike) |
+| **CC0 1.0** (`hplt`) | 17,778 | 4.61% | Permitted\* |
+| **CC-BY-4.0** (8 sources) | 275,430 | 71.35% | Permitted\* (with attribution) |
+| **CC BY-SA 4.0** (`wikipedia`, `ud_bhtb`) | 7,686 | 1.99% | ShareAlike\* (attribution + ShareAlike) |
 | **CC BY-NC-SA 4.0** (`jnu_bhltr`, `iit_bhu`) | 85,138 | 22.05% | **No** (Non-Commercial + ShareAlike) |
 
-<sub>*This summary is for convenience only and does not constitute legal advice.*</sub>
+<sub>\*Permitted by the dataset's stated license; rights in underlying text may vary. Not legal advice.</sub>
 
 ---
 
