@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use BhojpuriCorpus in your research or application, please cite it as below."
+authors:
+  - family-names: Kumar
+    given-names: Satyam
+title: "BhojpuriCorpus: A Monolingual Pretraining Corpus for Bhojpuri"
+version: 1.0.0
+date-released: 2026-07-18
+repository-code: "https://github.com/satyam810/BhojpuriCorpus"
+url: "https://huggingface.co/datasets/Satyam810/BhojpuriCorpus"
+keywords:
+  - bhojpuri
+  - low-resource-nlp
+  - indic-nlp
+  - pretraining-corpus
+  - language-modeling
+license: Apache-2.0

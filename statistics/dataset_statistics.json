@@ -1,0 +1,121 @@
+{
+    "final_documents_count": 386032,
+    "total_word_count": 18499615,
+    "estimated_token_count": 24974480,
+    "avg_document_word_length": 47.92249088158495,
+    "median_document_word_length": 13.0,
+    "max_document_word_length": 70894,
+    "min_document_word_length": 1,
+    "dataset_file_size_bytes": 295260269,
+    "source_distribution": {
+        "wikipedia": 7603,
+        "hplt": 17778,
+        "eng_bho": 26909,
+        "rural_women": 211,
+        "google_smol": 844,
+        "jnu_bhltr": 79884,
+        "iit_bhu": 5254,
+        "ud_bhtb": 83,
+        "bhojpuri_lr_v3": 21811,
+        "fleurs_bhojpuri": 2708,
+        "glotcc": 567,
+        "kumar_bhojpuri": 6567,
+        "fish_food": 215813
+    },
+    "total_duplicates_removed": 63799,
+    "total_clean_removed": 1087,
+    "total_lang_removed": 58815,
+    "detailed_stats": {
+        "wikipedia": {
+            "raw_parsed": 8612,
+            "clean_removed": 0,
+            "lang_removed": 634,
+            "duplicates_removed": 375,
+            "retained": 7603
+        },
+        "hplt": {
+            "raw_parsed": 28643,
+            "clean_removed": 0,
+            "lang_removed": 6385,
+            "duplicates_removed": 4480,
+            "retained": 17778
+        },
+        "eng_bho": {
+            "raw_parsed": 28999,
+            "clean_removed": 34,
+            "lang_removed": 1489,
+            "duplicates_removed": 567,
+            "retained": 26909
+        },
+        "rural_women": {
+            "raw_parsed": 400,
+            "clean_removed": 0,
+            "lang_removed": 189,
+            "duplicates_removed": 0,
+            "retained": 211
+        },
+        "google_smol": {
+            "raw_parsed": 3991,
+            "clean_removed": 62,
+            "lang_removed": 3026,
+            "duplicates_removed": 59,
+            "retained": 844
+        },
+        "jnu_bhltr": {
+            "raw_parsed": 118070,
+            "clean_removed": 200,
+            "lang_removed": 7127,
+            "duplicates_removed": 30859,
+            "retained": 79884
+        },
+        "iit_bhu": {
+            "raw_parsed": 7800,
+            "clean_removed": 279,
+            "lang_removed": 265,
+            "duplicates_removed": 2002,
+            "retained": 5254
+        },
+        "ud_bhtb": {
+            "raw_parsed": 357,
+            "clean_removed": 0,
+            "lang_removed": 5,
+            "duplicates_removed": 269,
+            "retained": 83
+        },
+        "bhojpuri_lr_v3": {
+            "raw_parsed": 24612,
+            "clean_removed": 0,
+            "lang_removed": 1851,
+            "duplicates_removed": 950,
+            "retained": 21811
+        },
+        "fleurs_bhojpuri": {
+            "raw_parsed": 15818,
+            "clean_removed": 0,
+            "lang_removed": 1306,
+            "duplicates_removed": 11804,
+            "retained": 2708
+        },
+        "glotcc": {
+            "raw_parsed": 949,
+            "clean_removed": 0,
+            "lang_removed": 17,
+            "duplicates_removed": 365,
+            "retained": 567
+        },
+        "kumar_bhojpuri": {
+            "raw_parsed": 9239,
+            "clean_removed": 0,
+            "lang_removed": 579,
+            "duplicates_removed": 2093,
+            "retained": 6567
+        },
+        "fish_food": {
+            "raw_parsed": 262243,
+            "clean_removed": 512,
+            "lang_removed": 35942,
+            "duplicates_removed": 9976,
+            "retained": 215813
+        }
+    }
+}

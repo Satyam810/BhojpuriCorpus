@@ -1,0 +1,13 @@
+BhojpuriCorpus Mixed-License Dataset Terms
+
+1. Code, Scripts, and Documentation (GitHub Repository)
+All curation documentation, example scripts, and repository metadata in this GitHub repository are licensed under the Apache License 2.0.
+
+2. Dataset Records (Hosted on Hugging Face)
+The underlying Bhojpuri text dataset hosted at https://huggingface.co/datasets/Satyam810/BhojpuriCorpus is a curated aggregation of publicly available Bhojpuri text resources. The packaging, metadata curation, and compilation structure do not alter or supersede the original licensing terms governing the underlying source text.
+
+Each record in the dataset includes fields documenting its original source, homepage URL, and license (`source`, `url`, and `license`). Users are responsible for ensuring compliance with the original source licenses for any downstream use or redistribution:
+- Creative Commons CC0 1.0 Universal (Public Domain Dedication)
+- Creative Commons Attribution 4.0 International (CC BY 4.0)
+- Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+- Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
