@@ -16,7 +16,7 @@
 
 ## Overview
 
-Bhojpuri (`bho`, Devanagari script) is spoken by roughly 50.5 million people in India (2011 Census; 52–55M+ globally), yet remains excluded from the Eighth Schedule of the Indian Constitution and severely underrepresented in language model pretraining. **BhojpuriCorpus** consolidates 13 public academic, encyclopedic, speech-transcript, parallel-target, and web-crawl sources into one cleaned, globally deduplicated monolingual corpus with per-record license provenance.
+Bhojpuri (`bho`, Devanagari script) is spoken by roughly 50 million people in India (2011 Census; 52–55M+ globally), yet remains excluded from the Eighth Schedule of the Indian Constitution and severely underrepresented in language model pretraining. **BhojpuriCorpus** consolidates 13 public academic, encyclopedic, speech-transcript, parallel-target, and web-crawl sources into one cleaned, globally deduplicated monolingual corpus with per-record license provenance.
 
 | Words | Measured Tokens (12K BPE) | Documents | Vocabulary Size | Raw → Retained | Formats (Hugging Face) |
 | :---: | :---: | :---: | :---: | :---: | :---: |
